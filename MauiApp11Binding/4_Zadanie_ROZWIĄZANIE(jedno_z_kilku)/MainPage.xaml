@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp7.MainPage"
+             xmlns:local="clr-namespace:MauiApp7">
+
+    <ContentPage.BindingContext>
+        <local:Calculator/>
+    </ContentPage.BindingContext>    
+    
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Text="Wartość A:" Grid.Column="0" Grid.Row="0"/>
+        <Entry Text="{Binding ValueA}" Grid.Column="1" Grid.Row="0"/>
+
+        <Label Text="Wartość B:" Grid.Column="0" Grid.Row="1"/>
+        <Entry Text="{Binding ValueB}" Grid.Column="1" Grid.Row="1"/>
+
+        <Label Text="Wynik:" Grid.Column="0" Grid.Row="2"/>
+        <Entry Width="100" Text="{Binding Result}" Grid.Column="1" Grid.Row="2"/>
+
+    </Grid>
+
+</ContentPage>
