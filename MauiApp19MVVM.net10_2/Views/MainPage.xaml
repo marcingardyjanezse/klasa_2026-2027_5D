@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiApp19MVVM.ViewModels"
+             x:Class="MauiApp19MVVM.Views.MainPage"
+             Title="MainPage">
+    <ContentPage.BindingContext>
+        <local:MainViewModel/>
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout>
+        <HorizontalStackLayout>
+            <Label Text="A:"/>
+            <Entry Text="{Binding ValueA}"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout>
+            <Label Text="B:"/>
+            <Entry Text="{Binding ValueB}"/>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout>
+            <Label Text="Wynik:"/>
+            <Entry Text="{Binding ValueResult}"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout>
+            <Button Text="Dodawanie" Command="{Binding AddCommand}"/>
+            <Button Text="Dzielenie" Command="{Binding DivCommand}"/>
+        </HorizontalStackLayout>
+        
+    </VerticalStackLayout>
+    
+</ContentPage>

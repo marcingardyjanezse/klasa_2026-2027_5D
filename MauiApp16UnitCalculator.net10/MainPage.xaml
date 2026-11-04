@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="UnitCalculator.MainPage"
+             x:Name="thisPage"
+             BindingContext="{x:Reference thisPage}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="20"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="20"/>
+        </Grid.RowDefinitions>
+
+        <Label Text="Jednostka źródłowa:" HorizontalOptions="End" Grid.Column="1" Grid.Row="1"/>
+        <Label Text="Jednostka docelowa:" HorizontalOptions="End" Grid.Column="1" Grid.Row="2"/>
+
+        <Picker Grid.Column="2" Grid.Row="1"  MinimumWidthRequest="120"
+            ItemsSource="{Binding Units}"
+            SelectedItem="{Binding InputSelectedUnit}"    
+            HorizontalOptions="Start"
+            ItemDisplayBinding="{Binding UnitName}">
+        </Picker>
+
+        <Picker Grid.Column="2" Grid.Row="2" MinimumWidthRequest="120"
+            ItemsSource="{Binding Units}"
+            SelectedItem="{Binding OutputSelectedUnit}"    
+            HorizontalOptions="Start"
+            ItemDisplayBinding="{Binding UnitName}">
+        </Picker>
+
+        <Label Text="Wartość:" HorizontalOptions="End" Grid.Column="1" Grid.Row="4"/>
+        <Label Text="Wynik:" HorizontalOptions="End" Grid.Column="1" Grid.Row="5"/>
+
+        <Entry Text="{Binding InputValue}" Margin="5, 0, 5, 0" Grid.Column="2" Grid.Row="4"/>
+        <Label Text="{Binding OutputValue}" Margin="5, 0, 5, 0" Grid.Column="2" Grid.Row="5"/>
+
+        <Button Text="Przelicz" Grid.Column="3" Grid.Row="4" Clicked="OnConvertButtonClicked" />
+
+    </Grid>
+
+</ContentPage>
