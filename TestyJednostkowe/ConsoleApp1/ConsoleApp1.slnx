@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ConsoleApp1/ConsoleApp1.csproj" />
+  <Project Path="TestProject1/TestProjectNUnit.csproj" />
+  <Project Path="TestProjectXUnit/TestProjectXUnit.csproj" Id="24231712-649c-42fc-9e56-679e0d8ae5a1" />
+</Solution>
